@@ -52,6 +52,7 @@ dialog{color:#ecf3e9;background:#102a32;border:1px solid #54756b;border-radius:.
 
 .range-scale{position:relative;display:block;height:1rem}.range-scale .ticks{position:absolute;inset:0}.range-scale .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.range-track{background:linear-gradient(90deg,#d7e5d7 0% 97.43%,#eae4d9 97.43% 100%)}.dark .feature figcaption{color:#bfd1c4}
 @media print{.feature .figure-button{display:block!important}}
+@media print{.summary-mode main .slide:not(.summary-chapter){display:none!important}}
 
 .evidence-body{padding:1rem;display:grid;gap:.8rem;line-height:1.42}.table-scroll{overflow:auto;max-height:57dvh}.panel-note{font-size:.85rem;color:#b8cec1}.evidence-table{width:100%;min-width:32rem;border-collapse:collapse;color:#e4efe7;font-size:.92rem}.evidence-table th,.evidence-table td{text-align:left;padding:.62rem .7rem;border-bottom:1px solid #45625b}.evidence-table th{white-space:nowrap}.evidence-table thead th{position:sticky;top:0;background:#234c43;color:#f1f6ec}.evidence-table .chosen{background:#234c43;color:var(--lime)}
 
@@ -952,7 +953,8 @@ button.study-row:hover,button.study-row[aria-pressed=true]{background:#edf5ee;bo
         <p class="hero-title">Urbanización<br>eléctrica</p>
         <p class="hero-lead">Cómo se proyectaron la red interna, las conexiones a viviendas y el alumbrado público.</p>
         <div class="actions">
-          <button class="accent-button" data-go="resumen">Iniciar presentación</button>
+          <button class="accent-button" data-go="resumen" data-presentation-mode="full">Iniciar presentación</button>
+          <button class="outline" data-go="resumen" data-presentation-mode="summary">Versión resumida</button>
         </div>
       </div>
       <p class="hero-caption">Vista ilustrativa del proyecto</p>
@@ -1350,7 +1352,16 @@ button.study-row:hover,button.study-row[aria-pressed=true]{background:#edf5ee;bo
   <div class="panel-top"><h2 id="span-dialog-title">Estados del conductor</h2><button data-close>Cerrar</button></div>
   <div class="evidence-body"><div id="span-detail" class="engineering-table"></div><p class="panel-note" id="span-dialog-caption">Tiro horizontal y máximo de extremo por estado. Valores de cálculo, sujetos a las hipótesis del proyecto.</p></div>
 </dialog>
-<dialog id="index-dialog" class="panel"><div class="panel-top"><h2>Índice</h2><button data-close aria-label="Cerrar índice">Cerrar</button></div><nav id="chapter-index" aria-label="Capítulos"></nav></dialog>
+<dialog id="index-dialog" class="panel">
+  <div class="panel-top">
+    <h2>Índice</h2>
+    <div class="actions">
+      <button id="change-presentation-mode" data-presentation-mode="summary">Versión resumida</button>
+      <button data-close aria-label="Cerrar índice">Cerrar</button>
+    </div>
+  </div>
+  <nav id="chapter-index" aria-label="Capítulos"></nav>
+</dialog>
 <dialog id="notes-dialog" class="panel"><div class="panel-top"><h2 id="notes-title">Notas de exposición</h2><button data-close>Cerrar</button></div><div id="notes-content"></div></dialog>
 <dialog id="sources-dialog" class="panel"><div class="panel-top"><h2>Fuentes del proyecto</h2><button data-close>Cerrar</button></div><div id="sources-content"></div></dialog>
 <dialog id="decisions-dialog" class="wide-panel" aria-labelledby="decisions-title"><div class="panel-top"><h2 id="decisions-title">Decisiones y antecedentes</h2><button data-close>Cerrar</button></div><div class="evidence-body"><ul class="sources-list" id="decision-list"></ul></div></dialog>
@@ -1695,6 +1706,12 @@ const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const data = JSON.parse($("#project-data").textContent);
 const media = JSON.parse($("#project-media").textContent);
 const slides = $$(".slide");
+const summaryChapterIds = new Set([
+  "portada", "resumen", "demanda", "subestaciones", "media-tension", "baja-tension", "regulacion",
+  "cruce-mecanico", "montajes", "fundaciones", "alumbrado", "protecciones", "computo", "documentacion"
+]);
+const summarySlides = slides.filter(slide => summaryChapterIds.has(slide.id));
+let activeSlides = slides;
 const colors = {T1:"#13785d", T2:"#2568ac", T3:"#a45129"};
 const caseById = new Map(data.cases.map(item => [item.id,item]));
 const branchById = new Map(data.branches.map(item => [item.id,item]));
@@ -1770,28 +1787,38 @@ function startPresentationTimer() {
   },250);
 }
 function goTo(index, {focus=true, updateHash=true}={}) {
-  const next = Math.min(slides.length-1,Math.max(0,index));
+  const next = Math.min(activeSlides.length-1,Math.max(0,index));
   if (section === 0 && next > 0 && !presentationStarted) startPresentationTimer();
   section = next;
-  slides.forEach((slide,i)=>slide.hidden=i!==next);
-  const active = slides[next];
+  const active = activeSlides[next];
+  slides.forEach(slide => slide.hidden = slide !== active);
   $("#previous").disabled=next===0;
-  $("#next").disabled=next===slides.length-1;
-  $("#position").textContent=String(next+1).padStart(2,"0")+" / "+slides.length;
+  $("#next").disabled=next===activeSlides.length-1;
+  $("#position").textContent=String(next+1).padStart(2,"0")+" / "+activeSlides.length;
   $("#current-title").textContent=active.dataset.title;
-  $("#progress-bar").style.width=(100*(next+1)/slides.length)+"%";
+  $("#progress-bar").style.width=(100*(next+1)/activeSlides.length)+"%";
   $$("#chapter-index button").forEach(button=>button.setAttribute("aria-current",String(button.dataset.go===active.id)));
-  if (updateHash && location.hash!=="#"+active.id) {
-    try { history.replaceState(null,"","#"+active.id); } catch (_) {}
+  const url = new URL(location.href);
+  if (updateHash) url.hash = active.id;
+  if (activeSlides === summarySlides) url.searchParams.set("modo", "resumido");
+  else url.searchParams.delete("modo");
+  if (url.href !== location.href) {
+    try { history.replaceState(null, "", url); } catch (_) {}
   }
   window.scrollTo(0,0);
   if(focus) active.querySelector("h1,h2")?.focus({preventScroll:true});
   requestAnimationFrame(paintMaps);
   document.dispatchEvent(new CustomEvent("loteo:chapter",{detail:active.id}));
 }
-function indexFrom(hash) {
-  const index=slides.findIndex(slide=>"#"+slide.id===hash);
-  return index < 0 ? 0 : index;
+function goToChapter(id, {summary = activeSlides === summarySlides, ...options} = {}) {
+  const target = slides.find(slide => slide.id === id) || slides[0];
+  const nextSlides = summary && summarySlides.includes(target) ? summarySlides : slides;
+  if (nextSlides !== activeSlides) {
+    activeSlides = nextSlides;
+    document.body.classList.toggle("summary-mode", activeSlides === summarySlides);
+    renderChapterIndex();
+  }
+  goTo(activeSlides.indexOf(target), options);
 }
 function show(id) {
   const dialog=$(id);
@@ -1804,10 +1831,15 @@ function node(tag,text,className) {
   if(className) item.className=className;
   return item;
 }
-function initNavigation() {
+function renderChapterIndex() {
   const index=$("#chapter-index");
+  index.replaceChildren();
+  const modeButton = $("#change-presentation-mode");
+  const summary = activeSlides === summarySlides;
+  modeButton.dataset.presentationMode = summary ? "full" : "summary";
+  modeButton.textContent = summary ? "Versión completa" : "Versión resumida";
   const groups = new Map();
-  for (const slide of slides) {
+  for (const slide of activeSlides) {
     const group = slide.dataset.group;
     if (!groups.has(group)) {
       const items = node("div","","index-chapters");
@@ -1820,12 +1852,17 @@ function initNavigation() {
     button.dataset.go=slide.id;
     groups.get(group).append(button);
   }
+}
+function initNavigation() {
+  summarySlides.forEach(slide => slide.classList.add("summary-chapter"));
+  renderChapterIndex();
   $("#previous").addEventListener("click",()=>goTo(section-1));
   $("#next").addEventListener("click",()=>goTo(section+1));
   $("#open-index").addEventListener("click",()=>show("#index-dialog"));
   $("#open-notes").addEventListener("click",()=>{
-    $("#notes-title").textContent="Notas · "+slides[section].dataset.title;
-    $("#notes-content").replaceChildren(...chapterNotes(slides[section].id).map(text=>node("p",text)));
+    const active = activeSlides[section];
+    $("#notes-title").textContent="Notas · "+active.dataset.title;
+    $("#notes-content").replaceChildren(...chapterNotes(active.id).map(text=>node("p",text)));
     show("#notes-dialog");
   });
   $("#open-sources").addEventListener("click",()=>{
@@ -1869,15 +1906,23 @@ function initNavigation() {
     } else if(event.code==="ArrowLeft"||event.code==="PageUp"){
       event.preventDefault(); goTo(section-1);
     } else if(event.code==="Home"||event.code==="End"){
-      event.preventDefault(); goTo(event.code==="Home"?0:slides.length-1);
+      event.preventDefault(); goTo(event.code==="Home"?0:activeSlides.length-1);
     }
   });
   document.addEventListener("click",event=>{
     const button=event.target.closest("button");
     if(!button)return;
-    if(button.dataset.go){
+    if(button.dataset.presentationMode){
+      const summary = button.dataset.presentationMode === "summary";
+      const active = activeSlides[section];
+      const target = summary && !summarySlides.includes(active)
+        ? slides.slice(0, slides.indexOf(active)).findLast(slide => summarySlides.includes(slide))
+        : active;
       button.closest("dialog")?.close();
-      goTo(indexFrom("#"+button.dataset.go));
+      goToChapter(button.dataset.go || target.id, {summary});
+    } else if(button.dataset.go){
+      button.closest("dialog")?.close();
+      goToChapter(button.dataset.go);
     }
     if(button.hasAttribute("data-close")){
       const dialog=button.closest("dialog");
@@ -1891,7 +1936,7 @@ function initNavigation() {
       showFigure(image.dataset.img,title,image.alt,"");
     }
   });
-  window.addEventListener("hashchange",()=>goTo(indexFrom(location.hash),{updateHash:false}));
+  window.addEventListener("hashchange",()=>goToChapter(location.hash.slice(1),{updateHash:false}));
   for(const type of ["cancel","close"]) $("#film-dialog").addEventListener(type,()=>$("#film-dialog video").pause());
 }
 function setDemand(id) {
@@ -2234,7 +2279,11 @@ initScenarios();
 initDetails();
 initMaps();
 initViewer();
-goTo(indexFrom(location.hash),{focus:false,updateHash:false});
+goToChapter(location.hash.slice(1), {
+  summary: new URLSearchParams(location.search).get("modo") === "resumido",
+  focus: false,
+  updateHash: false
+});
 window.addEventListener("load",()=>requestAnimationFrame(()=>window.scrollTo(0,0)),{once:true});
 
 
