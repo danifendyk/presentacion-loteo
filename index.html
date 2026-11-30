@@ -52,7 +52,7 @@ dialog{color:#ecf3e9;background:#102a32;border:1px solid #54756b;border-radius:.
 
 .range-scale{position:relative;display:block;height:1rem}.range-scale .ticks{position:absolute;inset:0}.range-scale .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.range-track{background:linear-gradient(90deg,#d7e5d7 0% 97.43%,#eae4d9 97.43% 100%)}.dark .feature figcaption{color:#bfd1c4}
 @media print{.feature .figure-button{display:block!important}}
-@media print{.summary-mode main .slide:not(.summary-chapter){display:none!important}}
+@media print{main .slide[data-excluded],.summary-mode main .slide:not(.summary-chapter){display:none!important}}
 
 .evidence-body{padding:1rem;display:grid;gap:.8rem;line-height:1.42}.table-scroll{overflow:auto;max-height:57dvh}.panel-note{font-size:.85rem;color:#b8cec1}.evidence-table{width:100%;min-width:32rem;border-collapse:collapse;color:#e4efe7;font-size:.92rem}.evidence-table th,.evidence-table td{text-align:left;padding:.62rem .7rem;border-bottom:1px solid #45625b}.evidence-table th{white-space:nowrap}.evidence-table thead th{position:sticky;top:0;background:#234c43;color:#f1f6ec}.evidence-table .chosen{background:#234c43;color:var(--lime)}
 
@@ -1214,11 +1214,11 @@ button.study-row:hover,button.study-row[aria-pressed=true]{background:#edf5ee;bo
         <div class="study-stack support-figure">
           <div id="mount-view" class="choice" role="group" aria-label="Detalle de montaje"></div>
           <figure class="study-figure"><div id="mount-plot"></div><figcaption id="mount-caption"></figcaption></figure>
-          <div class="actions"><button class="outline dark-outline" id="mount-link" data-go="porticos" hidden>Ir al cálculo del conjunto</button></div>
+          <div class="actions"><button class="outline dark-outline" id="mount-link" hidden>Ir a cruces y ochavas</button></div>
         </div>
       </div>
     </section>
-<section id="riendas" class="slide paper" data-title="Retenciones y riendas" aria-labelledby="t-rie" hidden data-group="Cálculo mecánico">
+<section id="riendas" class="slide paper" data-title="Retenciones y riendas" aria-labelledby="t-rie" data-excluded hidden data-group="Cálculo mecánico">
   <header class="heading"><h2 id="t-rie" tabindex="-1">Retenciones, riendas y anclajes</h2><p>Son decisiones de montaje distintas. Cada una cambia cómo se transmite el esfuerzo al poste y al suelo.</p></header>
   <div class="split">
     <div class="content">
@@ -1230,7 +1230,7 @@ button.study-row:hover,button.study-row[aria-pressed=true]{background:#edf5ee;bo
     <div class="study-stack"><figure class="study-figure"><div id="guy-plot"></div><figcaption id="guy-caption"></figcaption></figure><div class="actions"><button class="outline dark-outline" id="guy-drawing" data-sheet="24">Descargar lámina de retención</button><a id="retention-catalog" class="study-reference" href="https://lct.com.ar/wp-content/uploads/2025/10/PDG-No341-PRA-1500.pdf" target="_blank" rel="noopener noreferrer">Ficha de referencia de la pinza</a></div></div>
   </div>
 </section>
-<section id="porticos" class="slide paper" data-title="Pórticos y uniones SET" aria-labelledby="t-por" hidden data-group="Cálculo mecánico">
+<section id="porticos" class="slide paper" data-title="Pórticos y uniones SET" aria-labelledby="t-por" data-excluded hidden data-group="Cálculo mecánico">
   <header class="heading"><h2 id="t-por" tabindex="-1">Pórticos y uniones de las SET</h2><p>Tres conjuntos biposte, con seis columnas y fundaciones comprobadas por separado en el modelo.</p></header>
   <div class="split">
     <div class="content">
@@ -1625,19 +1625,16 @@ function drawMount(row,mode){
   const target=$("#mount-plot");
   const link=$("#mount-link");
   const caption=$("#mount-caption");
-  link.hidden=mode==="support";
+  link.hidden=mode!=="corner"&&mode!=="duct";
   if(mode==="corner"||mode==="duct"){
     drawCorner(mode==="corner"?"plan":"duct",target);
     caption.textContent=mode==="corner"?"Implantación del giro urbano V016":"Sección esquemática de la transición · sin escala";
     link.dataset.go="ochavas";
-    link.textContent="Ir a cruces y ochavas";
     return;
   }
   if(mode==="portal"){
     drawStructure(target,"portal");
     caption.textContent="Tres conjuntos CN 276 · dos columnas por subestación";
-    link.dataset.go="porticos";
-    link.textContent="Ir al cálculo del conjunto";
     return;
   }
   if(row.segments.length)drawSteel(target,row);
@@ -1730,15 +1727,13 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const data = JSON.parse($("#project-data").textContent);
 const media = JSON.parse($("#project-media").textContent);
-const slides = $$(".slide");
+const slides = $$(".slide:not([data-excluded])");
 const summaryChapterIds = new Set([
   "portada", "resumen", "demanda", "subestaciones", "media-tension", "baja-tension", "regulacion",
   "cruce-mecanico", "montajes", "fundaciones", "alumbrado", "protecciones", "sensibilidad-falla",
   "margenes", "computo", "documentacion"
 ]);
-const omittedRuralChapters = new Set(["rural-traza", "rural-postes"]);
-const summarySlides = slides.filter(slide => summaryChapterIds.has(slide.id) ||
-  (slide.classList.contains("rural") && !omittedRuralChapters.has(slide.id)));
+const summarySlides = slides.filter(slide => summaryChapterIds.has(slide.id) || slide.classList.contains("rural"));
 let activeSlides = slides;
 const colors = {T1:"#13785d", T2:"#2568ac", T3:"#a45129"};
 const caseById = new Map(data.cases.map(item => [item.id,item]));
