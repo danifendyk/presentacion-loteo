@@ -236,6 +236,19 @@ button.study-row:hover,button.study-row[aria-pressed=true]{background:#edf5ee;bo
   .wordmark { gap: .8rem; }
   .wordmark b { color: var(--lime); letter-spacing: .17em; }
   .wordmark span { color: var(--muted); padding-left: .8rem; }
+  #presentation-timer {
+    flex: none;
+    padding: .26rem .58rem;
+    border: 1px solid #416063;
+    border-radius: .38rem;
+    background: #1c3039;
+    color: var(--lime);
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+  }
+  #presentation-timer.timer-finished { border-color: #b3735d; color: #ffc9b5; }
   .top-actions .accent-button { min-height: 2.45rem; box-shadow: none; }
   .subtle:hover, .subtle[aria-pressed="true"] { background: #253943; }
   .progress-line { top: -1px; background: transparent; }
@@ -657,6 +670,7 @@ button.study-row:hover,button.study-row[aria-pressed=true]{background:#edf5ee;bo
 @media screen and (max-width: 610px) {
   :root { --top-size: 3.55rem; --bottom-size: 3.35rem; }
   .top { gap: .4rem; }
+  #presentation-timer { padding-inline: .36rem; font-size: .9rem; }
   .top-actions .accent-button { min-height: 2.25rem; }
   .position { gap: .35rem; }
   .slide:not(.hero, .closing, .mech-intro) { padding-block: 1.15rem 1.7rem; }
@@ -703,6 +717,10 @@ button.study-row:hover,button.study-row[aria-pressed=true]{background:#edf5ee;bo
   .summary-still .figure-button { aspect-ratio: 3 / 1; }
   .engineering-table :is(th,td) { padding: .42rem .37rem; }
   .panel-top { padding: .65rem .8rem; }
+}
+
+@media screen and (max-width: 375px) {
+  .top-actions > button { padding-inline: .42rem; font-size: .77rem; }
 }
 
 /* At page zoom, a projector presents a wide viewport with limited CSS height. */
@@ -917,6 +935,7 @@ button.study-row:hover,button.study-row[aria-pressed=true]{background:#edf5ee;bo
 <div class="shell">
   <header class="top">
     <button class="wordmark" data-go="portada" aria-label="Volver a la portada"><b>LOTEO</b><span>Urbanización eléctrica</span></button>
+    <span id="presentation-timer" role="timer" aria-label="Tiempo restante de exposición">20:00</span>
     <div class="top-actions">
       <button class="subtle" id="open-index" aria-haspopup="dialog">Índice</button>
       <button class="subtle" id="open-notes" aria-haspopup="dialog">Notas</button>
@@ -1766,7 +1785,8 @@ const homeById = new Map(data.homes.map(item => [item.id,item]));
 const feederById = new Map(data.feeders.map(item => [item.id,item]));
 const n = (value, digits = 0) => new Intl.NumberFormat("es-AR",{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(value);
 const name = (value) => String(value ?? "");
-let section = 0, selectedSet = "T1", selectedFeeder = "T3-F4", selectedHome = "H099", selectedCase = "growth20";
+let section = -1, selectedSet = "T1", selectedFeeder = "T3-F4", selectedHome = "H099", selectedCase = "growth20";
+let presentationStarted = false;
 const layers = {bt:false, ap:false};
 const detailOptions = {
   lighting:[
@@ -1818,8 +1838,25 @@ const decisionHistory = [
 function setPressed(root, css, value, key) {
   $$(css,root).forEach(button => button.setAttribute("aria-pressed",String(button.dataset[key]===value)));
 }
+function startPresentationTimer() {
+  presentationStarted = true;
+  const timer = $("#presentation-timer");
+  const endsAt = Date.now() + 20 * 60 * 1000;
+  const tick = setInterval(() => {
+    const remaining = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+    const minutes = String(Math.floor(remaining / 60)).padStart(2,"0");
+    const seconds = String(remaining % 60).padStart(2,"0");
+    const display = minutes + ":" + seconds;
+    if (timer.textContent !== display) timer.textContent = display;
+    if (remaining === 0) {
+      timer.classList.add("timer-finished");
+      clearInterval(tick);
+    }
+  },250);
+}
 function goTo(index, {focus=true, updateHash=true}={}) {
   const next = Math.min(slides.length-1,Math.max(0,index));
+  if (section === 0 && next > 0 && !presentationStarted) startPresentationTimer();
   section = next;
   slides.forEach((slide,i)=>slide.hidden=i!==next);
   const active = slides[next];
