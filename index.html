@@ -1736,7 +1736,9 @@ const summaryChapterIds = new Set([
   "cruce-mecanico", "montajes", "fundaciones", "alumbrado", "protecciones", "sensibilidad-falla",
   "margenes", "computo", "documentacion"
 ]);
-const summarySlides = slides.filter(slide => summaryChapterIds.has(slide.id));
+const omittedRuralChapters = new Set(["rural-traza", "rural-postes"]);
+const summarySlides = slides.filter(slide => summaryChapterIds.has(slide.id) ||
+  (slide.classList.contains("rural") && !omittedRuralChapters.has(slide.id)));
 let activeSlides = slides;
 const colors = {T1:"#13785d", T2:"#2568ac", T3:"#a45129"};
 const caseById = new Map(data.cases.map(item => [item.id,item]));
@@ -3049,15 +3051,17 @@ function expoAnim() {
     }
     host.hidden = false;
     fit();
+    const sequence = activeSlides.filter(slide => slide.classList.contains('rural'));
+    const position = sequence.indexOf(marks[i]) + 1;
+    bar.style.transform = `scaleX(${position / sequence.length})`;
     if (i === cur) return;
     if (cur >= 0) slides[cur].classList.remove('cur', 'anim');
     cur = i;
     slides[cur].classList.add('cur');
     A.restart(slides[cur]);
-    bar.style.transform = `scaleX(${(cur + 1) / slides.length})`;
     notesBox.textContent = NOTES[cur] || '(sin notas)';
     if (!hinted) { hinted = true; flash('→ siguiente · L láser · N notas · F pantalla completa · H ayuda', 3500); }
-    else flash(`${cur + 1} / ${slides.length}`);
+    else flash(`${position} / ${sequence.length}`);
   }
   document.addEventListener('loteo:chapter', onChapter);
 
@@ -3100,17 +3104,10 @@ function expoAnim() {
   document.addEventListener('mouseleave', () => dot.classList.remove('on'));
   host.classList.add('laser');
 
-  /* ---------- notas e inclusión en la versión resumida (variables globales del script del grupo) ---------- */
-  try {
-    if (typeof engineeringNotes === 'object' && engineeringNotes) {
-      marks.forEach((s, i) => { if (NOTES[i]) engineeringNotes[s.id] = [NOTES[i]]; });
-    }
-    if (typeof summarySlides !== 'undefined' && Array.isArray(summarySlides)) {
-      for (const s of marks) if (!summarySlides.includes(s)) { summarySlides.push(s); s.classList.add('summary-chapter'); }
-      if (typeof renderChapterIndex === 'function') renderChapterIndex();
-      if (typeof goTo === 'function' && typeof section === 'number') goTo(section, { focus: false, updateHash: false });
-    }
-  } catch (err) { console.warn('Láminas rurales: no se pudieron enlazar las notas o la versión resumida', err); }
+  /* ---------- notas rurales ---------- */
+  if (typeof engineeringNotes === 'object' && engineeringNotes) {
+    marks.forEach((s, i) => { if (NOTES[i]) engineeringNotes[s.id] = [NOTES[i]]; });
+  }
   onChapter();
 })();
 
