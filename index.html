@@ -935,7 +935,7 @@ button.study-row:hover,button.study-row[aria-pressed=true]{background:#edf5ee;bo
 <div class="shell">
   <header class="top">
     <button class="wordmark" data-go="portada" aria-label="Volver a la portada"><b>LOTEO</b><span>Urbanización eléctrica</span></button>
-    <span id="presentation-timer" role="timer" aria-label="Tiempo restante de exposición">20:00</span>
+    <span id="presentation-timer" role="timer" aria-label="Tiempo restante de exposición">14:00</span>
     <div class="top-actions">
       <button class="subtle" id="open-index" aria-haspopup="dialog">Índice</button>
       <button class="subtle" id="open-notes" aria-haspopup="dialog">Notas</button>
@@ -1756,7 +1756,7 @@ function setPressed(root, css, value, key) {
 function startPresentationTimer() {
   presentationStarted = true;
   const timer = $("#presentation-timer");
-  const endsAt = Date.now() + 20 * 60 * 1000;
+  const endsAt = Date.now() + 14 * 60 * 1000;
   const tick = setInterval(() => {
     const remaining = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
     const minutes = String(Math.floor(remaining / 60)).padStart(2,"0");
