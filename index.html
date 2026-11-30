@@ -976,7 +976,7 @@ button.study-row:hover,button.study-row[aria-pressed=true]{background:#edf5ee;bo
         <button class="study-link" data-go="montajes"><strong>86 columnas</strong><span>Postación principal y fundaciones</span></button>
         <button class="study-link" data-go="alumbrado"><strong>110 luminarias</strong><span>80 sobre la red y 30 exclusivas</span></button>
       </div>
-      <div class="actions"><button class="accent-button" data-go="demanda">Recorrer el diseño eléctrico</button><button class="outline dark-outline" data-go="criterios-mecanicos">Ir al cálculo mecánico</button><button class="outline dark-outline" data-go="rural-traza">Ver el loteo rural</button><button class="outline dark-outline" data-compare="panorama">Comparar urbano y rural</button><button class="outline dark-outline" id="open-decisions" aria-haspopup="dialog">Decisiones y antecedentes</button></div>
+      <div class="actions"><button class="accent-button" data-go="demanda">Recorrer el diseño eléctrico</button><button class="outline dark-outline" data-go="criterios-mecanicos">Ir al cálculo mecánico</button><button class="outline dark-outline" id="open-decisions" aria-haspopup="dialog">Decisiones y antecedentes</button></div>
     </section>
     <section id="demanda" class="slide paper" data-title="Demanda de diseño" aria-labelledby="t-demanda" hidden data-group="Loteo y diseño eléctrico">
       <header class="heading"><h2 id="t-demanda" tabindex="-1">Demanda de diseño</h2><p>Las cargas que definieron el tamaño de la red.</p></header>
@@ -1009,7 +1009,7 @@ button.study-row:hover,button.study-row[aria-pressed=true]{background:#edf5ee;bo
             <button type="button" class="figure-button" data-zoom-still aria-label="Ampliar vista de la subestación T1"><img data-img="setT1" alt="Subestación aérea T1 y apoyos a lo largo de la calle en el modelo 3D"></button>
             <figcaption>SET T1 · vista del modelo 3D</figcaption>
           </figure>
-          <div class="actions"><button class="outline dark-outline" id="show-set">Ubicar subestación en 3D</button><button class="outline dark-outline" id="open-alternatives">Ver alternativas</button><button class="outline dark-outline" data-compare="carga">Comparación rural</button></div>
+          <div class="actions"><button class="outline dark-outline" id="show-set">Ubicar subestación en 3D</button><button class="outline dark-outline" id="open-alternatives">Ver alternativas</button></div>
         </div>
       </div>
     </section>
@@ -1134,7 +1134,7 @@ button.study-row:hover,button.study-row[aria-pressed=true]{background:#edf5ee;bo
         <div id="span-output" class="readout" aria-live="polite"></div>
         <button class="outline dark-outline" id="open-span">Ver estados del conductor</button>
       </div>
-      <figure id="span-critical" class="study-figure" hidden><div id="critical-plot"></div><figcaption>AlAl 35 · comparación E1/E3 del PDF, p. 4. En los vanos rurales de 41–69 m domina E1. Cerca de 79 m se alcanza el umbral entre estados.</figcaption></figure>
+      <figure id="span-critical" class="study-figure" hidden><div id="critical-plot"></div><figcaption>AlAl 35 · comparación E1/E3. El punto azul ubica el ejemplo urbano de 34 m.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -1291,88 +1291,7 @@ button.study-row:hover,button.study-row[aria-pressed=true]{background:#edf5ee;bo
 </section>
 <section id="margenes" class="slide paper" data-title="Márgenes de diseño" aria-labelledby="t-margenes" hidden data-group="Loteo y diseño eléctrico">
   <header class="heading"><h2 id="t-margenes" tabindex="-1">Márgenes del diseño urbano</h2><p>Cada verificación compara el resultado del modelo con su referencia de proyecto.</p></header>
-  <div class="split"><figure class="study-figure"><div id="margin-plot"></div><figcaption>Las barras expresan uso del límite. Para el cruce se divide el objetivo de 6,20 m por la altura calculada.</figcaption></figure><div class="study-stack"><div class="content" id="margin-context" aria-live="polite"></div><div class="actions"><button class="outline dark-outline" data-compare="margenes">Comparar márgenes con rural</button></div></div></div>
-</section>
-<section id="rural-traza" class="slide paper rural-slide" data-title="Rural · Traza y riego" aria-labelledby="t-rural-traza" hidden data-group="Loteo rural">
-  <header class="heading"><h2 id="t-rural-traza" tabindex="-1">La red rural sigue las cargas de riego</h2><p>Configuración del PDF · ramal de 13,2 kV desde R01 hacia tres subestaciones de riego.</p></header>
-  <div class="split">
-    <div class="content">
-      <dl class="stat-grid"><div><dt>2.716 m</dt><dd>de línea de media tensión</dd></div><div><dt>40</dt><dd>piquetes a lo largo de la traza</dd></div></dl>
-      <p>Se priorizó el recorrido más corto de los comparados y se acercaron las SET a las bombas. El esquema del PDF deja <strong>14,9 m al Pivot 1</strong>.</p>
-      <small>La Rev. C documenta otra configuración: 3.256 m, 50 piquetes y un ramal de 540 m hacia los parques.</small>
-      <div class="actions"><button class="outline dark-outline" data-go="rural-carga">Ver demanda y SET</button><button class="outline dark-outline" data-compare="panorama">Comparar con la urbanización</button></div>
-    </div>
-    <figure class="study-figure"><div id="rural-route"></div><figcaption>Traza y áreas de riego · esquema redibujado del PDF, pp. 2–3, sin escala.</figcaption></figure>
-  </div>
-</section>
-<section id="rural-carga" class="slide paper rural-slide" data-title="Rural · Demanda y SET" aria-labelledby="t-rural-carga" hidden data-group="Loteo rural">
-  <header class="heading"><h2 id="t-rural-carga" tabindex="-1">Tres subestaciones para bombas y pivots</h2><p>La potencia de transformación se definió a partir del riego y de la generación fotovoltaica.</p></header>
-  <div class="split">
-    <div class="content">
-      <dl class="stat-grid"><div><dt>225 → 208 kVA</dt><dd>demanda en MT con compensación</dd></div><div><dt>12,5 kvar</dt><dd>por bomba en el estudio</dd></div></dl>
-      <p>El caso rural considera <strong>tres bombas de 60 hp</strong>, tres pivots y un taller. Con la compensación, el cos φ en MT alcanza <strong>0,925</strong>.</p>
-      <div class="choice" id="rural-set-choice" role="group" aria-label="Subestación rural"></div>
-      <div id="rural-set-detail" class="readout" aria-live="polite"></div>
-    </div>
-    <figure class="study-figure"><div id="rural-set-load"></div><figcaption>Carga de transformación del PDF, p. 7. La marca vertical indica el 85 % de referencia del estudio.</figcaption></figure>
-  </div>
-</section>
-<section id="rural-mecanica" class="slide paper rural-slide" data-title="Rural · Vanos y apoyos" aria-labelledby="t-rural-mecanica" hidden data-group="Loteo rural">
-  <header class="heading"><h2 id="t-rural-mecanica" tabindex="-1">Vanos, flecha y esfuerzos en la traza rural</h2><p>La longitud de los vanos se fijó al comprobar los estados de carga, los despejes y la geometría de la cruceta.</p></header>
-  <div class="split">
-    <div class="content">
-      <dl class="stat-grid"><div><dt>39 vanos</dt><dd>cinco en régimen flojo</dd></div><div><dt>80 m</dt><dd>vano adoptado frente a 83,9 m por cruceta</dd></div></dl>
-      <div class="choice" id="rural-mechanics-choice" role="group" aria-label="Verificación mecánica rural"></div>
-      <div id="rural-mechanics-detail" class="readout" aria-live="polite"></div>
-      <button class="outline dark-outline" data-go="tesado">Ver la gráfica de vano crítico</button>
-    </div>
-    <figure class="study-figure"><div id="rural-mechanics-plot"></div><figcaption id="rural-mechanics-caption"></figcaption></figure>
-  </div>
-</section>
-<section id="rural-bt" class="slide paper rural-slide" data-title="Rural · BT y arranque" aria-labelledby="t-rural-bt" hidden data-group="Loteo rural">
-  <header class="heading"><h2 id="t-rural-bt" tabindex="-1">Baja tensión hasta las bombas y pivots</h2><p>Con recorridos largos, las decisiones de sección y de arranque se apoyaron en la tensión disponible en cada carga.</p></header>
-  <div class="split">
-    <div class="content">
-      <div class="choice" id="rural-bt-choice" role="group" aria-label="Verificación de la baja tensión rural"></div>
-      <div id="rural-bt-detail" class="readout" aria-live="polite"></div>
-      <p>El estudio mantuvo una distribución radial y combinó tramos aéreos y enterrados. Las derivaciones enterradas de los pivots llegan a <strong>450–710 m</strong>.</p>
-    </div>
-    <figure class="study-figure"><div id="rural-bt-plot"></div><figcaption id="rural-bt-caption"></figcaption></figure>
-  </div>
-</section>
-<section id="rural-protecciones" class="slide paper rural-slide" data-title="Rural · Protecciones" aria-labelledby="t-rural-protecciones" hidden data-group="Loteo rural">
-  <header class="heading"><h2 id="t-rural-protecciones" tabindex="-1">Protecciones desde la toma hasta el riego</h2><p>La coordinación se estudió para distinguir la falla en origen, en cada SET y al final de las derivaciones.</p></header>
-  <div class="split">
-    <div class="content">
-      <div class="choice" id="rural-protection-choice" role="group" aria-label="Aspecto de las protecciones rurales"></div>
-      <div id="rural-protection-detail" class="readout" aria-live="polite"></div>
-      <button class="outline dark-outline" data-compare="falla">Comparar fallas con la urbanización</button>
-    </div>
-    <figure class="study-figure"><div id="rural-protection-plot"></div><figcaption id="rural-protection-caption"></figcaption></figure>
-  </div>
-</section>
-<section id="rural-tierra" class="slide paper rural-slide" data-title="Rural · Puesta a tierra" aria-labelledby="t-rural-tierra" hidden data-group="Loteo rural">
-  <header class="heading"><h2 id="t-rural-tierra" tabindex="-1">Puesta a tierra y protección de contacto</h2><p>El estudio contrastó la tensión de contacto con la admisible en las SET, el punto de conexión y los pivots.</p></header>
-  <div class="split">
-    <div class="content">
-      <div class="choice" id="rural-earth-choice" role="group" aria-label="Caso de puesta a tierra rural"></div>
-      <div id="rural-earth-detail" class="readout" aria-live="polite"></div>
-      <dl class="stat-grid"><div><dt>9,95 / 10 Ω</dt><dd>protección · 0,05 Ω de margen calculado</dd></div><div><dt>6,00 / 6 Ω</dt><dd>servicio · en el límite del estudio</dd></div></dl>
-    </div>
-    <figure class="study-figure"><div id="rural-earth-plot"></div><figcaption id="rural-earth-caption"></figcaption></figure>
-  </div>
-</section>
-<section id="rural-fv" class="slide paper rural-slide" data-title="Rural · Generación FV" aria-labelledby="t-rural-fv" hidden data-group="Loteo rural">
-  <header class="heading"><h2 id="t-rural-fv" tabindex="-1">Generación fotovoltaica para el riego</h2><p>Balance anual de la Rev. C · cada campo modelado tiene 131 kWp en continua y 100 kVA en alterna.</p></header>
-  <div class="split">
-    <div class="content">
-      <div class="choice" id="rural-solar-choice" role="group" aria-label="Alternativa de generación solar"></div>
-      <div id="rural-solar-detail" class="readout" aria-live="polite"></div>
-      <p>La Rev. C propone un parque FV y otro eólico en la <strong>SET P (R50)</strong>. El PDF estudia la conexión por <strong>SET C</strong>, con flujo interno de 200 kVA y control de exportación en el PCC.</p>
-      <div class="actions"><button class="outline dark-outline" data-compare="margenes">Ver márgenes de ambos sectores</button></div>
-    </div>
-    <figure class="study-figure"><div id="rural-solar-plot"></div><figcaption>Rev. C, § 6 · comparación anual con una demanda de 1.013,7 MWh y la hipótesis de inyección cero.</figcaption></figure>
-  </div>
+  <div class="split"><figure class="study-figure"><div id="margin-plot"></div><figcaption>Las barras expresan uso del límite. Para el cruce se divide el objetivo de 6,20 m por la altura calculada.</figcaption></figure><div class="study-stack"><div class="content" id="margin-context" aria-live="polite"></div></div></div>
 </section>
 <section id="computo" class="slide paper" data-title="Inventario y presupuesto" aria-labelledby="t-comp" hidden data-group="Cómputo y documentación">
   <header class="heading"><h2 id="t-comp" tabindex="-1">Configuraciones de transformación</h2><p id="cost-subtitle">Caso base nocturno y estado con crecimiento del 20 %.</p></header>
@@ -1423,7 +1342,7 @@ button.study-row:hover,button.study-row[aria-pressed=true]{background:#edf5ee;bo
   <footer class="navigation" aria-label="Navegación de la presentación">
     <div class="progress-line" aria-hidden="true"><span id="progress-bar"></span></div>
     <button id="previous" class="nav-button">Anterior</button>
-    <div class="position" aria-live="polite"><b id="position">01 / 34</b><span id="current-title">El loteo</span></div>
+    <div class="position" aria-live="polite"><b id="position">01 / 27</b><span id="current-title">El loteo</span></div>
     <button id="next" class="nav-button">Siguiente</button>
   </footer>
 </div>
@@ -1454,7 +1373,6 @@ button.study-row:hover,button.study-row[aria-pressed=true]{background:#edf5ee;bo
 </dialog>
 <dialog id="film-dialog" class="wide-panel"><div class="panel-top"><h2>Recorrido del loteo</h2><button data-close>Cerrar</button></div><video controls playsinline preload="none" aria-label="Recorrido visual de 40 segundos"></video></dialog>
 <dialog id="zoom-dialog" class="wide-panel"><div class="panel-top"><h2 id="zoom-title">Detalle del proyecto</h2><button data-close>Cerrar</button></div><figure><div class="zoom-area"><img alt=""></div><figcaption id="zoom-caption" hidden></figcaption></figure></dialog>
-<dialog id="comparison-dialog" class="wide-panel"><div class="panel-top"><h2>Comparación con el tramo rural</h2><button data-close>Cerrar</button></div><div class="evidence-body"><label class="field" for="comparison-topic">Tema <select id="comparison-topic"></select></label><div id="comparison-content"></div><p class="panel-note" id="comparison-note"></p><div class="actions"><button class="outline" id="comparison-rural-link" data-go="rural-traza">Abrir capítulo rural</button></div></div></dialog>
 <dialog id="sheet-dialog" class="wide-panel"><div class="panel-top"><h2 id="sheet-title">Lámina original</h2><button data-close>Cerrar</button></div><iframe id="sheet-frame" title="Lámina original en formato PDF"></iframe><div class="actions"><button class="outline" id="sheet-dialog-download" data-sheet="16">Descargar PDF original</button></div></dialog>
 <dialog id="viewer-dialog" class="viewer-panel">
   <div class="panel-top"><h2>Explorador del loteo</h2><button data-close>Cerrar</button></div>
@@ -1617,7 +1535,6 @@ function drawCritical(){
     <text x="87" y="42" font-size="13">Vano regulador (m)</text><text x="102" y="79" font-size="15">E3 · viento máximo</text>
     <text x="312" y="224" font-size="15">E1 · temperatura mínima</text>
     <circle cx="${x(3)}" cy="${y(34)}" r="6" fill="#286ba8" stroke="white" stroke-width="2"/><text x="${x(3)-8}" y="${y(34)-13}" text-anchor="middle" font-size="14">Urbano · 34 m</text>
-    <circle cx="${x(9)}" cy="${y(78.7)}" r="6" fill="#a46124" stroke="white" stroke-width="2"/><text x="${x(9)-6}" y="${y(78.7)-12}" text-anchor="end" font-size="14">78,7 m con σ = 9</text>
     <text x="276" y="296" text-anchor="middle" font-size="14">σ máx. admisible (kgf/mm²)</text>`,"0 0 520 310"));
 }
 
@@ -1814,7 +1731,6 @@ const notes = [
   ["Cerrá con la vista nocturna y el respaldo de ingeniería. La edición R04 cubre ubicación y potencia de transformación, redes MT/BT, protecciones, alumbrado, mecánica, detalles y resultados.", "El cómputo y los costos se presentan con el alcance de anteproyecto. Los archivos para ETAP documentan el intercambio, y el contraste nativo sigue sujeto a entradas equivalentes."]
 ];
 const references = [
-  ["Redes de distribución · Urbano y Rural", "PDF de referencia para el esquema rural de riego y antecedente visual del estudio urbano. Las cifras urbanas se cotejaron con R04."],
   ["Proyecto Tendido BT/MT · Rev. C", "Revisión del 02/11/2026. Incluye un ramal y una SET para parques, otro esquema de cabecera y una tabla comparativa de energía anual."],
   ["Registro de datos, estudios y decisiones R01","27/10/2026 · configuración E, crecimiento +20 % · registro de decisiones y comparativas."],
   ["Edición Mathcad R04 y atlas eléctrico","Memorias y láminas PR-EL-10, 16, 28, 34 y 36, con los detalles incluidos en esta presentación."],
@@ -1832,7 +1748,6 @@ const decisionHistory = [
   ["Alumbrado de 110 puntos","Se conservaron 80 puntos previstos en la postación BT y se incorporaron 30 para completar la cobertura. La verificación empleó el archivo IES del equipo de 150 W.","Registro D33–D42","alumbrado"],
   ["Fijaciones en el cruce BT-T2-015","Se elevaron a 7,80 m en A y 8,00 m en B para conservar conductor y tesado. En B y E6, el eje calculado queda a 6,20 m. Falta verificar el despeje efectivo sobre la calzada.","Registro D43–D53 y memoria 24/10","cruce-mecanico"],
   ["Protecciones y puesta a tierra","Se calculó el extremo máximo para seleccionar poder de corte y el mínimo para sensibilidad. El nivel de falla de origen y la ejecución de la puesta a tierra requieren validación.","Registro D55–D58 y auditoría PAT 17/11","protecciones"],
-  ["Riego y generación rural","El PDF acerca las SET a las bombas y lleva la FV a SET C. La Rev. C incorpora otro ramal, SET P y otro esquema de cabecera. Su balance FV distingue energía bruta y compra evitada.","PDF pp. 2–15 y Rev. C, §§ 3–6","rural-traza"],
 ];
 
 function setPressed(root, css, value, key) {
@@ -2326,7 +2241,7 @@ window.addEventListener("load",()=>requestAnimationFrame(()=>window.scrollTo(0,0
 
 const originalChapterIds=["portada","demanda","subestaciones","alimentadores","media-tension","baja-tension","ochavas","escenarios","alumbrado","protecciones","montajes","documentacion"];
 const engineeringNotes={
-  resumen:["Seguí el recorrido desde el ingreso de media tensión, pasando por las tres SET, hasta viviendas y alumbrado. Cada tarjeta abre el capítulo correspondiente.","Decisiones y antecedentes resume el motivo de las principales elecciones. El bloque rural cita el PDF para el riego y la Rev. C para el balance de energía anual."],
+  resumen:["Seguí el recorrido desde el ingreso de media tensión, pasando por las tres SET, hasta viviendas y alumbrado. Cada tarjeta abre el capítulo correspondiente.","Decisiones y antecedentes resume el motivo de las principales elecciones."],
   regulacion:["Mostrá primero los tres niveles. La frontera adoptada son 13,2 kV regulados en los bornes primarios de cada SET. El secundario equivalente en vacío es 400 V entre fases. La banda de servicio se comprueba con referencia 380 V.","En H099 el resultado es 369,17 V. La caída desde 400 V y el desvío respecto de 380 V responden a preguntas distintas. El transformador y la frontera real deben confirmarse."],
   "criterios-mecanicos":["El capítulo 07 de Mathcad R04 reúne el procedimiento de mecánica y fundaciones. Los subtemas 07A–07K desarrollan las decisiones sobre acometidas, tesado, viento, pórticos, uniones, secciones, bases, repartos y riendas.","El estudio encadena el estado de carga del conductor, su reacción por extremo, las fuerzas sobre el apoyo, la selección del fuste y el contacto con el suelo. El cálculo documenta condiciones de anteproyecto."],
   hipotesis:["ETO200 aporta la referencia MT E1–E5. El caso BT/Acometidas conserva antecedentes de sensibilidad A y B; la asignación climática al predio sigue por acreditar.","E6 es un control adicional de producto de BT y acometidas a 90 °C; el anexo de alumbrado considera sus propios casos de sensibilidad a 120 y 130 km/h."],
@@ -2822,325 +2737,6 @@ initAtlas();
 initStudyOverview();
 
 document.documentElement.style.setProperty("--mech-hero", `url("${media.detail}")`);
-
-// Values transcribed from Redes de distribución · Urbano y Rural, pp. 2–14 and 18.
-const ruralStudy = {
-  stations:[
-    {id:"C",kva:250,load:80,mt:2.05,bt:9.11},
-    {id:"E",kva:100,load:57,mt:1.83,bt:3.8},
-    {id:"F",kva:100,load:54,mt:2.49,bt:3.8}
-  ],
-  drops:[["Pivot G",4.39],["Pivot M",3.83],["Pivot H",3.62],["Bomba N",2.63],["Bomba I",2.42],["Cargas J / L",1.98],["Bomba K",1.69]],
-  ductLoads:[["C-K2 · taller",72],["C-K1 · bomba",71],["C-K · alimentador",68],["Pivots · máximo",11]],
-  mechanical:[["Riendas R25",96],["Pórtico SET E",85],["Pandeo R14",77],["Fundación",54]],
-  thermal:[["1 recierre",66],["2 recierres",99],["3 recierres",132]],
-  earth:[["SET C",366,568],["SET E",345,556],["SET F",374,589],["PCC R02",224,322]],
-  pivotEarth:[["Pivot G",109,85],["Pivot H",132,87]],
-};
-const ruralEnergy={
-  demand:1013.7,
-  first:{fields:1,gross:232.4,avoided:232.4,curtailed:0},
-  both:{fields:2,gross:464.8,avoided:376.9,curtailed:87.9},
-};
-const ruralBars={color:studyColors.rural};
-
-function ratioSeries(values,unit){
-  return values.map(([label,value,reference])=>({label,value:100*value/reference,text:n(value,2)+" / "+n(reference,2)+" "+unit}));
-}
-
-function drawRuralRoute(){
-  const plot=$("#rural-route");
-  plot.replaceChildren(node("h3","Del ingreso R01 a las cargas rurales"),studyDiagram("Trazado rural desde R01 a las SET F, C y E. Los pivots quedan fuera del tendido de media tensión.",`
-    <rect x="19" y="17" width="482" height="242" rx="13" fill="#f3f7ec"/>
-    <g fill="#dfe8d2" fill-opacity=".65" stroke="#89a378" stroke-width="1.5" stroke-dasharray="4 4">
-      <circle cx="228" cy="177" r="58"/><circle cx="385" cy="89" r="62"/><circle cx="432" cy="183" r="52"/>
-    </g>
-    <path d="M104 194L227 94L291 149V189L378 166M227 94V69" fill="none" stroke="#b56425" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M227 69V175M378 166L385 88M378 166L439 181" fill="none" stroke="#647e74" stroke-width="1.8" stroke-dasharray="5 4"/>
-    <path d="M291 189V225" stroke="#597b65" stroke-width="2"/>
-    <circle cx="104" cy="194" r="7" fill="#fbfdf5" stroke="#24483f" stroke-width="2.8"/>
-    <path d="M222 64h10v10h-10zM286 184h10v10h-10zM373 161h10v10h-10z" fill="#173d36"/>
-    <text x="52" y="201" font-size="16">R01</text><text x="209" y="58" font-size="16">SET F</text>
-    <text x="301" y="207" font-size="16">SET C</text><text x="357" y="152" font-size="16">SET E</text>
-    <text x="170" y="209" font-size="15">Pivot 1</text><text x="406" y="220" font-size="15">Pivot 2</text>
-    <text x="398" y="84" font-size="15">Pivot 3</text><text x="279" y="241" font-size="15">FV</text>
-    <path d="M35 287H67" stroke="#b56425" stroke-width="4"/><text x="75" y="292" font-size="14">MT aérea</text>
-    <path d="M190 287H222" stroke="#647e74" stroke-width="2" stroke-dasharray="5 4"/><text x="230" y="292" font-size="14">BT a pivots</text>
-    <rect x="369" y="282" width="10" height="10" fill="#173d36"/><text x="388" y="292" font-size="14">Subestación</text>`,"0 0 520 310"));
-}
-
-function initRuralStations(){
-  const plot=$("#rural-set-load");
-  const refresh=controls("rural-set-choice",ruralStudy.stations.map(row=>[row.id,"SET "+row.id]),"C",()=>{
-    const active=technical["rural-set-choice"];
-    const selected=ruralStudy.stations.find(row=>row.id===active);
-    readout("rural-set-detail","SET "+active+" · "+selected.kva+" kVA",[
-      n(selected.load)+" % de carga en el estudio rural.",
-      active==="C"?"En el esquema del PDF, el flujo interno de hasta 200 kVA desde la FV definió los 250 kVA de la SET. La Rev. C ubica el parque en SET P.":"La ubicación junto a la bomba acorta el recorrido de BT hacia el consumo de riego."
-    ]);
-    studyBars(plot,"Carga de transformación rural",ruralStudy.stations.map(row=>({
-      label:"SET "+row.id+" · "+row.kva+" kVA",value:row.load,text:n(row.load)+" %",active:row.id===active,
-      action:()=>{
-        technical["rural-set-choice"]=row.id;
-        refresh();
-        $("button[aria-pressed=true]",plot).focus();
-      }
-    })),{...ruralBars,limit:85});
-  });
-  refresh();
-}
-
-function initRuralMechanics(){
-  const plot=$("#rural-mechanics-plot");
-  controls("rural-mechanics-choice",[["spans","Vanos y despejes"],["supports","Apoyos y bases"]],"spans",()=>{
-    const spans=technical["rural-mechanics-choice"]==="spans";
-    if(spans){
-      readout("rural-mechanics-detail","Temperatura mínima y viento máximo",[
-        "En AlAl 35, E1 y E3 se igualan cerca de 78,7 m para σ = 9 kgf/mm². En el grupo de 41–69 m gobierna la temperatura mínima.",
-        "La flecha máxima en reposo se cotejó con la separación entre fases de la cruceta MN 139."
-      ]);
-      const margins=[
-        {label:"Altura libre MT",value:100*6/7.11,text:"7,11 / 6,00 m"},
-        {label:"Cruce BT–MT",value:100*1.6/2.53,text:"2,53 / 1,60 m"},
-        {label:"Flecha en reposo",value:100*.79/.905,text:"0,79 / 0,905 m"},
-        {label:"Tensión de vanos tensos",value:100,text:"9,0 / 9,0 kgf/mm²"},
-      ];
-      studyBars(plot,"Uso de los límites de vano",margins,{...ruralBars,limit:100});
-      $("#rural-mechanics-caption").textContent="PDF, pp. 4–5. Para altura y separación, la barra representa mínimo exigido dividido por el valor calculado.";
-    }else{
-      readout("rural-mechanics-detail","Riendas, pórticos y fundaciones",[
-        "El estudio comparó los factores de seguridad de ETO y AEA. R14, R21 y R25 se estudiaron con tres postes 9 R-900 por torsión.",
-        "La capacidad a torsión de la clase R-900 queda sujeta a confirmación del fabricante."
-      ]);
-      studyBars(plot,"Utilización por comprobación",studySeries(ruralStudy.mechanical,"%"),{...ruralBars,limit:100});
-      $("#rural-mechanics-caption").textContent="PDF, pp. 6 y 15. R25 es la rienda de mayor utilización entre las verificaciones mostradas.";
-    }
-  })();
-}
-
-function initRuralBT(){
-  const plot=$("#rural-bt-plot");
-  controls("rural-bt-choice",[["voltage","Caída de tensión"],["start","Arranque de bombas"],["duct","Tramos enterrados"]],"voltage",()=>{
-    const mode=technical["rural-bt-choice"];
-    if(mode==="voltage"){
-      readout("rural-bt-detail","4,39 % en el Pivot G",[
-        "Se sumó la caída de MT, transformador y BT hasta cada carga. El Pivot G es el punto con la mayor caída de los casos mostrados."
-      ]);
-      studyBars(plot,"Caída acumulada por carga",studySeries(ruralStudy.drops,"%",2),{...ruralBars,max:10,limit:8});
-      $("#rural-bt-caption").textContent="PDF, p. 8. Cálculo con resistencia del conductor a 90 °C. La marca indica la referencia del 8 %.";
-    }else if(mode==="start"){
-      readout("rural-bt-detail","Arranque estrella–triángulo",[
-        "Se adoptó para limitar la caída durante el arranque. La comparación del estudio se hace contra una referencia del 15 %."
-      ]);
-      studyBars(plot,"Caída durante el arranque",studySeries([["Estrella–triángulo",6.1],["Directo, evaluado",18.4]],"%",1),{...ruralBars,max:20,limit:15});
-      $("#rural-bt-caption").textContent="PDF, p. 8. La caída de arranque corresponde a un caso transitorio distinto del régimen permanente.";
-    }else{
-      readout("rural-bt-detail","Secciones y protección en zanja",[
-        "El estudio considera 0,70 m hasta el borde del cable. Para la carga admisible aplica factores de 0,80 por caño y 0,93 por suelo."
-      ]);
-      studyBars(plot,"Cargabilidad de los tramos enterrados",studySeries(ruralStudy.ductLoads,"%"),{...ruralBars,limit:100});
-      $("#rural-bt-caption").textContent="PDF, p. 13. C-K2 alimenta el taller y presenta la mayor cargabilidad de los tramos comparados.";
-    }
-  })();
-}
-
-function initRuralProtection(){
-  const plot=$("#rural-protection-plot");
-  controls("rural-protection-choice",[["fault","Cortocircuito"],["chain","Cadena selectiva"],["reclose","Recierre"]],"fault",()=>{
-    const mode=technical["rural-protection-choice"];
-    if(mode==="fault"){
-      readout("rural-protection-detail","De 3,50 kA en la toma a 77 A en el extremo",[
-        "En MT la falla trifásica varía según la posición en la red. En el extremo del Pivot G, la fase–neutro mínima de 77 A condiciona la sensibilidad.",
-        "El PDF cita 100 MVA para poder de corte y 30 MVA para sensibilidad. Para reproducir los 3,50 kA en R01 falta confirmar el punto de referencia y la impedancia de red."
-      ]);
-      const mt=[["Toma R01",3.5],...ruralStudy.stations.slice().reverse().map(row=>["SET "+row.id,row.mt])];
-      studyBars(plot,"Falla trifásica en MT",studySeries(mt,"kA",2),{...ruralBars,max:4});
-      plot.append(studyStats([["9,11 kA","Bornes BT de SET C"],["3,80 kA","Bornes BT de SET E y F"]]));
-      $("#rural-protection-caption").textContent="Corrientes de cortocircuito del estudio rural · PDF, p. 9.";
-    }else if(mode==="chain"){
-      readout("rural-protection-detail","Cadena de protección estudiada en el PDF",[
-        "La secuencia estudiada va desde el respaldo de la red al fusible 65T, el reconectador en el PCC, los fusibles de los transformadores y los NH de salida.",
-        "El PDF reporta 0,30 s entre relé y fusible. La Rev. C documenta seccionador a cuchillas en R01 y reconectador en R02, sin fusible T coordinado."
-      ]);
-      const chain=[
-        ["Red de origen", "Respaldo aguas arriba"],
-        ["Fusible 65T", "Toma R02"],
-        ["Reconectador PCC", "51 fase 60 A · 51N 10 A · un recierre"],
-        ["Fusibles de trafo", "20T en C · 8T en E y F"],
-        ["Fusibles NH gG", "125, 80, 20 y 16 A por salida"]
-      ];
-      const steps=node("ol","","rural-chain");
-      chain.forEach(([label,value])=>{
-        const item=node("li");
-        item.append(node("b",label),node("span",value));
-        steps.append(item);
-      });
-      plot.replaceChildren(node("h3","Secuencia estudiada de selectividad"),steps);
-      $("#rural-protection-caption").textContent="PDF, p. 10. El punto de conexión común (PCC) se ubica en R02.";
-    }else{
-      readout("rural-protection-detail","Un solo recierre",[
-        "La verificación suma el I²t de cada disparo. El caso adoptado en el documento deja un recierre después de 10 s.",
-        "Para la FV se analizaron descargadores de Ur 15 kV y la actuación de la protección antiisla."
-      ]);
-      studyBars(plot,"Uso térmico del AlAl 35",studySeries(ruralStudy.thermal,"%"),{...ruralBars,max:140,limit:100});
-      $("#rural-protection-caption").textContent="PDF, p. 11. La marca señala el límite térmico utilizado en la comparación.";
-    }
-  })();
-}
-
-function initRuralEarth(){
-  const plot=$("#rural-earth-plot");
-  controls("rural-earth-choice",[["sets","SET y punto de conexión"],["pivots","Gabinetes de pivots"]],"sets",()=>{
-    const sets=technical["rural-earth-choice"]==="sets";
-    if(sets){
-      readout("rural-earth-detail","Anillos y control de tensión de contacto",[
-        "El diseño rural evaluó dos anillos y 10 cm de grava en las SET. En el PCC se estudió una solución con tres anillos y alfombra aislante.",
-        "El PDF indica puestas de protección y servicio separadas al menos 20 m."
-      ]);
-      studyBars(plot,"Tensión de contacto / admisible",ratioSeries(ruralStudy.earth,"V"),{...ruralBars,limit:100});
-      $("#rural-earth-caption").textContent="PDF, p. 12. El valor admisible del estudio varía según el punto.";
-    }else{
-      readout("rural-earth-detail","Doble aislación en los gabinetes de pivots",[
-        "La comparación de contacto en los pivots largos se hizo inicialmente con aislación simple. Para esa condición, el estudio adoptó gabinete de doble aislación y esquema TT con diferencial."
-      ]);
-      studyBars(plot,"Contacto en la hipótesis de aislación simple",ratioSeries(ruralStudy.pivotEarth,"V"),{...ruralBars,max:160,limit:100});
-      $("#rural-earth-caption").textContent="PDF, p. 11. La gráfica corresponde a la comprobación que dio origen al cambio de gabinete.";
-    }
-  })();
-}
-
-function initRuralSolar(){
-  const plot=$("#rural-solar-plot");
-  controls("rural-solar-choice",[["first","Un campo FV"],["both","Dos campos FV"]],"both",()=>{
-    const {fields,gross,avoided,curtailed}=ruralEnergy[technical["rural-solar-choice"]];
-    readout("rural-solar-detail",n(avoided,1)+" MWh/año de compra evitada",[
-      n(fields*131)+" kWp DC instalados · "+n(100*avoided/ruralEnergy.demand,1)+" % de la demanda anual de riego.",
-      n(curtailed,1)+" MWh/año de recorte con el límite de exportación del escenario."
-    ]);
-    studyBars(plot,"Balance anual de generación y consumo",
-      studySeries([["Demanda de riego",ruralEnergy.demand],["Generación FV bruta",gross],["Compra de energía evitada",avoided]],"MWh",1),
-      {...ruralBars,max:1050});
-  })();
-}
-
-Object.assign(engineeringNotes,{
-  "rural-traza":["El PDF presenta 2.716 m, 40 piquetes y 39 vanos para la traza de riego. La Rev. C, § 3, pasa de 2.948 m en Rev. B a 3.256 m en Rev. C con 540 m de ramal a parques, 50 piquetes y 49 vanos.","Al descontar el ramal de parques quedan 2.716 m. La igualdad de longitudes es un indicio de alcance; hace falta cotejar los planos para confirmar equivalencia en los demás tramos."],
-  "rural-carga":["El estudio parte de tres bombas de 60 hp, tres pivots y un taller. La compensación con 12,5 kvar por bomba lleva la demanda aparente de 225 a 208 kVA.","En SET C el caso determinante es la exportación local de la FV 1 + FV 2. La carga de las SET E y F se mantiene con el caso de demanda rural indicado en el PDF."],
-  "rural-mecanica":["El PDF distingue el vano crítico E1/E3 de 78,7 m con σ de 9 kgf/mm² del vano adoptado de 80 m frente a 83,9 m por cruceta. La Rev. C usa hasta 76 m frente a 77,7 m en la sensibilidad de su propio caso.","El 85 % de SET E corresponde al pórtico. Su carga de transformación figura como 57 % en el PDF. La capacidad a torsión de R-900 requiere confirmación del fabricante."],
-  "rural-bt":["La caída permanente acumula MT, trafo y BT. El Pivot G alcanza 4,39 %. Para el arranque, el estudio contrasta estrella–triángulo con la alternativa directa."],
-  "rural-protecciones":["Los niveles de falla de origen son hipótesis del PDF. Los 6,2 kA a 0,1 s y los 0,30 s entre dispositivos pertenecen a su verificación de selectividad.","El PDF incluye 65T en R02. La Rev. C, § 5, documenta otro esquema. La configuración de conexión y los ajustes requieren confirmación con la distribuidora."],
-  "rural-tierra":["El PDF compara tensiones de contacto calculadas y admisibles después de incorporar medidas de control. Los valores de 9,95 Ω y 6,00 Ω son de cálculo y sus márgenes nominales son 0,05 Ω y 0,00 Ω.","La hipótesis de aislación simple en los pivots dio pie a la doble aislación. La verificación en ejecución requiere caracterización y mediciones."],
-  "rural-fv":["La tabla comparativa de la Rev. C, § 6, explicita qué energía se produce y qué parte evita compras. Con dos campos, 464,8 MWh brutos menos 87,9 de recorte dan 376,9 MWh/año aprovechados. Con uno, ambos valores son 232,4 MWh/año.","El PDF, p. 14, rotula 237 y 376 MWh/año sin explicitar la misma distinción. Su conexión por SET C estudia 2 × Al 240, 2,78 % frente al criterio de 3 %, subida de 4,0 % frente a 8 % y Voc de 900 V frente a 1.100 V. La Rev. C describe la SET P en R50."],
-});
-
-drawRuralRoute();
-initRuralStations();
-initRuralMechanics();
-initRuralBT();
-initRuralProtection();
-initRuralEarth();
-initRuralSolar();
-
-function comparisonFlow(items){
-  const flow=node("div","","study-flow-compact");
-  items.forEach((item,i)=>{if(i)flow.append(node("b","→"));flow.append(node("span",item));});
-  return flow;
-}
-
-function initComparison(){
-  const growth=caseById.get("growth20");
-  const target=$("#comparison-content");
-  const rural={color:studyColors.rural};
-  const setups=[
-    {id:"panorama",chapter:"rural-traza",label:"Alimentación y esquema",page:"2–3",render(urban,field){
-      urban.append(comparisonFlow(["ET General Alvear","MT 13,2 kV","SET T1, T2 y T3"]),studyStats([["559 m","Traza urbana"],[n(growth.apparent/1000,2)+" MVA","Demanda con +20 %"],["3 × 500 kVA","Transformación"],["100 viviendas","Urbanización"]]));
-      field.append(comparisonFlow(["Toma R01 → R02","MT rural","SET C, E y F"]),studyStats([["2.716 m","Traza de MT rural del PDF"],["208 kVA","Demanda compensada"],["250 + 100 + 100 kVA","Transformación"]]));
-    }},
-    {id:"mecanica",chapter:"rural-mecanica",label:"Mecánica y despejes",page:"4–6",render(urban,field){
-      urban.append(studyStats([["6,20 m","Objetivo de altura libre en cruces BT"],["7,00 m","Altura libre MT urbana"],["1,60 m","Separación MT sobre BT"],["86 columnas","Postación principal"]]));
-      const graph=node("div");
-      studyBars(graph,"Uso del límite mecánico",studySeries(ruralStudy.mechanical,"%"),rural);
-      field.append(graph,studyStats([["78,7 m","Vano crítico en el gráfico del PDF"],["80 m","Vano máximo adoptado en el estudio rural"]]));
-    }},
-    {id:"carga",chapter:"rural-carga",label:"Carga de transformadores",page:"7",render(urban,field){
-      const local=node("div"),remote=node("div");
-      studyBars(local,"Escenario +20 %",studySeries(data.sets.map(row=>[row.id+" · 500 kVA",row.loading]),"%",1),{limit:85});
-      studyBars(remote,"Escenario rural del PDF",studySeries(ruralStudy.stations.map(row=>[row.id+" · "+row.kva+" kVA",row.load]),"%"),{...rural,limit:85});
-      urban.append(local,studyStats([[n(growth.apparent)+" kVA","Demanda aparente"]]));
-      field.append(remote,studyStats([["225 → 208 kVA","Demanda antes y después de compensar"]]));
-    }},
-    {id:"tension",chapter:"rural-bt",label:"Tensión y arranque",page:"8",render(urban,field){
-      urban.append(studyStats([[n(growth.min)+"–"+n(growth.max)+" V","Tensión entre fases con +20 %"],[n((380-growth.min)/380*100,2)+" %","Desvío inferior con +20 %"]]));
-      const graph=node("div");
-      studyBars(graph,"Caída acumulada de MT, trafo y BT",studySeries(ruralStudy.drops,"%",2),{...rural,max:10,limit:8});
-      field.append(graph,studyStats([["6,1 %","Arranque estrella–triángulo"],["18,4 %","Arranque directo evaluado"]]));
-    }},
-    {id:"falla",chapter:"rural-protecciones",label:"Cortocircuito",page:"9",render(urban,field){
-      const local=node("div"),remote=node("div");
-      studyBars(local,"Falla trifásica en MT",studySeries(data.shortCircuit.map(row=>[row.id,row.mt]),"kA",2),{max:4});
-      studyBars(remote,"Falla trifásica en MT",studySeries([["Toma R01",3.5],["SET F",2.49],["SET C",2.05],["SET E",1.83]],"kA",2),{...rural,max:4});
-      urban.append(local,studyStats([[n(data.fault.maximum_set_bt_fault_ka,2)+" kA","Máxima en bornes BT"],[n(data.fault.minimum_home_phase_neutral_fault_a)+" A","Mínima fase–neutro"]]));
-      field.append(remote,studyStats([["9,11 kA","Bornes BT de SET C"],["77 A","Mínima fase–neutro en pivot G"]]));
-    }},
-    {id:"protecciones",chapter:"rural-protecciones",label:"Cadena de protecciones",page:"10–11",render(urban,field){
-      urban.append(comparisonFlow(["Fusible MT por SET","Tablero BT","Salidas y acometidas"]),studyStats([["13,3 kA","Falla máxima en bornes BT"],["269 A","Falla mínima en vivienda"]]));
-      field.append(comparisonFlow(["Red de origen","Fusible 65T","Reconectador PCC","Fusibles de trafo","NH por salida"]));
-      const graph=node("div");
-      studyBars(graph,"Uso térmico por cantidad de recierres",studySeries(ruralStudy.thermal,"%"),{...rural,max:140,limit:100});
-      field.append(graph,studyStats([["0,30 s","Margen relé–fusible del estudio"],["1 recierre","Esquema adoptado en el PDF"]]));
-    }},
-    {id:"tierra",chapter:"rural-tierra",label:"Puesta a tierra",page:"12",render(urban,field){
-      urban.append(studyStats([["≤ 6 Ω","Neutro del transformador"],["≤ 10 Ω","Descargadores"]]),node("p","Criterios del anteproyecto. Los dispersores urbanos se dimensionan y verifican en el proyecto ejecutivo."));
-      const graph=node("div");
-      studyBars(graph,"Tensión de contacto / admisible",ratioSeries(ruralStudy.earth,"V"),{...rural,limit:100});
-      field.append(graph,studyStats([["9,95 Ω","Tierra de protección"],["6,00 Ω","Tierra de servicio"]]));
-    }},
-    {id:"subterraneo",chapter:"rural-bt",label:"Baja tensión subterránea",page:"13",render(urban,field){
-      urban.append(studyStats([[n(data.corner.number)+" enlaces","Ochavas según el modelo R04"],[n(data.corner.total,2)+" m","Longitud sumada de los enlaces"]]),node("p","El giro se resuelve con dos apoyos fuera del triángulo y continuidad enterrada."));
-      const graph=node("div");
-      studyBars(graph,"Cargabilidad de tramos rurales",studySeries(ruralStudy.ductLoads,"%"),rural);
-      field.append(graph);
-    }},
-    {id:"energia",chapter:"rural-fv",label:"Alumbrado y generación FV",source:"Alumbrado urbano R04 y balance rural Rev. C, § 6, escenario de dos campos FV.",render(urban,field){
-      urban.append(studyStats([["80 + 30","Luminarias sobre BT y columnas exclusivas"],["150 W","Potencia LED por punto"],["9,50 m","Altura óptica"],["2,50 m","Brazo"]]));
-      const graph=node("div");
-      studyBars(graph,"Balance anual · dos campos FV",studySeries([["Demanda de riego",ruralEnergy.demand],["Generación FV bruta",ruralEnergy.both.gross],["Compra de energía evitada",ruralEnergy.both.avoided]],"MWh",1),{...rural,max:1050});
-      field.append(graph,studyStats([["262 kWp","Potencia DC de los dos campos"],["37,2 %","Demanda anual cubierta en el modelo"]]));
-    }},
-    {id:"margenes",chapter:"rural-mecanica",label:"Márgenes de diseño",page:"18",render(urban,field){
-      const local=node("div"),remote=node("div");
-      const plot=(target,items,settings)=>studyBars(target,"Uso del límite",items.map(([label,value,limit,text])=>({label,value:100*value/limit,text})),{limit:100,...settings});
-      const deviation=(380-growth.min)/380*100;
-      const rise=100*(Math.max(...data.cases.map(row=>row.max))-380)/380;
-      plot(local,[["Carga T2",growth.loading,85,n(growth.loading,2)+" / 85 %"],["Desvío inferior",deviation,5,n(deviation,2)+" / 5 %"],["Desvío superior",rise,5,n(rise,2)+" / 5 %"]],{});
-      plot(remote,[["Riendas R25",96,100,"96 %"],["Vano y crucetas",80,83.9,"80 / 83,9 m"],["Conexión FV",2.78,3,"2,78 / 3 %"],["Pórtico SET E",85,100,"85 % estructural"],["Caída de tensión",4.39,8,"4,39 / 8 %"]],rural);
-      urban.append(local);
-      field.append(remote);
-    }},
-  ];
-  function display(id){
-    const selected=setups.find(row=>row.id===id);
-    const panels=node("div","","comparison-panels");
-    const urban=node("section"),field=node("section");
-    urban.append(node("h3","Urbanización"));
-    field.append(node("h3","Loteo rural"));
-    selected.render(urban,field);
-    panels.append(urban,field);
-    target.replaceChildren(panels);
-    $("#comparison-rural-link").dataset.go=selected.chapter;
-    $("#comparison-note").textContent=selected.source||"Rural según Redes de distribución · Urbano y Rural, p. "+selected.page+". Urbanización según los resultados consolidados R04.";
-  }
-  const selector=selectList("comparison-topic",setups.map(row=>[row.id,row.label]),"panorama",()=>display(selector.value));
-  document.addEventListener("click",event=>{
-    const opening=event.target.closest("[data-compare]");
-    if(!opening)return;
-    selector.value=opening.dataset.compare;
-    display(selector.value);
-    show("#comparison-dialog");
-  });
-}
-
-initComparison();
 </script>
 </body>
 </html>
