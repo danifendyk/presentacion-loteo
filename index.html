@@ -1553,7 +1553,6 @@ function drawProtection(index){
   const target=$("#protection-plot");
   if(index===1){
     target.replaceChildren(node("h3","Puesta a tierra de las SET"),studyStats([["≤ 6 Ω","Neutro del transformador"],["≤ 10 Ω","Descargadores"]]));
-    target.append(node("p","El proyecto ejecutivo debe definir la vinculación de masas y bajadas, ubicar los electrodos y verificar las tensiones de contacto y de paso."));
     $("#protection-caption").textContent="Objetivos de diseño según CN 276, hoja 6, § 3.2. Su verificación requiere datos del suelo, cálculo y medición.";
     return;
   }
