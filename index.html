@@ -1707,7 +1707,8 @@ const media = JSON.parse($("#project-media").textContent);
 const slides = $$(".slide");
 const summaryChapterIds = new Set([
   "portada", "resumen", "demanda", "subestaciones", "media-tension", "baja-tension", "regulacion",
-  "cruce-mecanico", "montajes", "fundaciones", "alumbrado", "protecciones", "computo", "documentacion"
+  "cruce-mecanico", "montajes", "fundaciones", "alumbrado", "protecciones", "sensibilidad-falla",
+  "computo", "documentacion"
 ]);
 const summarySlides = slides.filter(slide => summaryChapterIds.has(slide.id));
 let activeSlides = slides;
